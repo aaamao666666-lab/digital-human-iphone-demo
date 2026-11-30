@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../worker.js';
+import { readFileSync } from 'node:fs';
+
+const indexHtml=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 
 const ORIGIN='https://xinling-admin.aaamao666666.workers.dev';
 function env(overrides={}) {
@@ -68,4 +71,23 @@ test('10 - unsupported chat method returns 405',async()=>{
   const response=await call('/api/chat','GET');
   assert.equal(response.status,405);
   assert.match(response.headers.get('allow'),/POST/);
+});
+
+test('11 - creator opens directly on the upload-first workspace',()=>{
+  assert.match(indexHtml,/showPage\('studio'\);/);
+  assert.match(indexHtml,/<section class="workspace" id="studio">/);
+});
+test('12 - iPhone photo and video picker is supported',()=>{
+  assert.match(indexHtml,/id="avatarSourceInput" type="file" accept="image\/\*,video\/mp4,video\/quicktime,video\/webm" multiple/);
+  assert.match(indexHtml,/heic\|heif/);
+});
+test('13 - generated 3D viewer stays hidden until a model is ready',()=>{
+  assert.match(indexHtml,/id="modelPanel" hidden/);
+  assert.match(indexHtml,/modelPanel\.hidden=false/);
+  assert.match(indexHtml,/id="modelViewer"/);
+});
+test('14 - generation requires consent, server configuration and the test key',()=>{
+  assert.match(indexHtml,/id="avatarConsent"/);
+  assert.match(indexHtml,/id="generateAvatarButton" type="button" disabled/);
+  assert.match(indexHtml,/data\.meshyConfigured&&data\.accessGateConfigured&&hasTestKey/);
 });
