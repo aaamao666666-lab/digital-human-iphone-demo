@@ -233,6 +233,54 @@ img,video,canvas,svg{max-width:100%}
  #studio .panel{padding:15px}
  #studio .viewer{min-height:270px}
 }
+
+/* Simple upload-first creator: keep the existing generator and viewer, remove decorative and duplicate controls. */
+body{background:#f7f5f0}
+.topbar{height:64px;padding:0 18px;justify-content:flex-start;background:#f7f5f0;border-bottom:1px solid #e6e3db}
+.topbar .nav,.topbar .nav-cta,.app-nav,.bottom-nav{display:none!important}
+.workspace#studio{max-width:760px;margin:0 auto;padding:30px 18px 64px;min-height:calc(100vh - 64px);background:#f7f5f0;color:#252820}
+#studio .creator-heading{margin:0 0 22px}
+#studio .creator-heading .kicker{font-size:11px;letter-spacing:1px;color:#7c8876}
+#studio .creator-heading h2{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:30px;font-weight:650;letter-spacing:0;margin:7px 0}
+#studio .creator-heading .hint{font-size:13px;color:#77796f;margin:0}
+#studio .studio-hero,#studio .studio-section-label,#studio .studio-shortcuts{display:none!important}
+#studio>.panel:not(#avatarGenerationPanel):not(#modelPanel){display:none!important}
+#studio .service-settings{margin:0 0 14px}
+#studio .service-settings summary{list-style:none;cursor:pointer;color:#77816f;font-size:12px;padding:8px 0}
+#studio .service-settings summary::-webkit-details-marker{display:none}
+#studio .service-settings summary:after{content:"＋";float:right;color:#9a9d91}
+#studio .service-settings[open] summary:after{content:"－"}
+#studio #accessPanel{margin:8px 0 0;padding:16px;background:#fffefa;border:1px solid #e6e3db;border-radius:12px}
+#studio #accessPanel h3{margin-top:0;font-size:15px}
+#studio #accessPanel .hint,#studio #apiStatus{font-size:11px;line-height:1.7}
+#studio .legacy-upload-panel{display:none!important}
+#studio #avatarGenerationPanel{display:block!important;margin:0;padding:20px;background:#fffefa;border:1px solid #e6e3db;border-radius:14px;box-shadow:none}
+#studio #avatarGenerationPanel h3{font-size:19px;font-weight:650;margin:0 0 8px;color:#303329}
+#studio #avatarGenerationPanel>.hint{font-size:12px;line-height:1.8;color:#77796f;margin:0 0 16px}
+#studio #avatarGenerationPanel .upload-zone{padding:18px;text-align:left;background:#faf9f5;border:1px dashed #bfc7b8;border-radius:10px;color:#51584e}
+#studio #avatarSourceInput{display:block;width:100%;max-width:100%;margin-top:12px;font-size:13px;color:#62695f}
+#studio #avatarSelectionSummary{margin-top:9px;font-size:11px;line-height:1.7;color:#85877d;overflow-wrap:anywhere}
+#studio #avatarConsent{accent-color:#657b62;flex-shrink:0}
+#studio #avatarGenerationPanel label{color:#73786e!important}
+#studio #generateAvatarButton{min-height:48px;border-radius:9px;background:#657b62;font-size:14px;font-weight:600;letter-spacing:.02em}
+#studio #generateAvatarButton:disabled{opacity:.42;cursor:not-allowed;transform:none}
+#studio #avatarGenerationStatus{font-size:12px;line-height:1.8;color:#687565}
+#studio #resumeAvatarTaskButton{border-radius:9px}
+#studio .model-panel[hidden]{display:none!important}
+#studio .model-panel:not([hidden]){display:block!important;margin:14px 0 0;padding:10px;background:#fffefa;border:1px solid #e6e3db;border-radius:14px;box-shadow:none}
+#studio .model-panel>h3,#studio .model-panel>p,#studio .model-panel .advanced-model-tools,#studio .model-panel #modelInput,#studio .model-panel #modelStatus,#studio .model-panel #modelInspection,#studio .model-panel>.viewer-note{display:none!important}
+#studio .model-panel .viewer{height:min(68vh,560px);min-height:340px;margin:0;border:0;border-radius:10px;background:#f0f0eb}
+#studio .model-panel .model-controls{display:flex!important;justify-content:flex-end;margin-top:8px}
+#studio .model-panel .model-controls>button:not(#resetCamera),#studio .model-panel .model-controls>select{display:none!important}
+#studio .model-panel #resetCamera{display:inline-flex;border-radius:20px}
+#studio #viewerPlaceholder{color:#82867b;font-size:12px;line-height:1.8}
+@media(max-width:480px){
+ .workspace#studio{padding:24px 14px 48px}
+ #studio .creator-heading h2{font-size:27px}
+ #studio #avatarGenerationPanel{padding:16px}
+ #studio .model-panel .viewer{height:58vh;min-height:300px}
+}
+
 </style><script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}
 </script>
@@ -366,7 +414,7 @@ img,video,canvas,svg{max-width:100%}
     <div class="closing-inner"><div class="kicker">YOUR STORY STARTS HERE</div><h2>准备好认识<br><em>你的数字新形象</em>了吗？</h2><p>先从素材和模型开始，慢慢把想象变成真实体验。</p><button class="primary" type="button" data-open-studio="true">开始创建我的数字人 <span>↗</span></button><div class="closing-flower">✳</div></div>
   </section>
 </main>
-<section class="workspace" id="studio"><div class="kicker">XINLING CREATIVE STUDIO</div><h2>数字人工作台</h2><p class="hint">内部测试素材保存在私有云端。当前支持 Supabase Storage 或 Cloudflare R2 私有存储；连接完成后才能启用上传与云端素材管理。</p>
+<section class="workspace" id="studio"><div class="creator-heading"><div class="kicker">鑫灵 AI</div><h2>创建数字人</h2><p class="hint">上传本人照片或视频，点击生成。</p></div>
 <div class="studio-hero">
  <div class="studio-hero-media"><video autoplay muted loop playsinline preload="metadata" poster="assets/portrait-clean.webp"><source src="xinling-home-hero.mp4" type="video/mp4"></video>
   <div class="studio-hero-copy"><small>YOUR PERSONAL AI AVATAR</small><h3>让你的数字分身，开始表达。</h3><p>从本人照片或视频开始，创建可查看、可驱动的 3D 数字形象。</p></div>
@@ -380,18 +428,21 @@ img,video,canvas,svg{max-width:100%}
  <button class="studio-shortcut" type="button" data-scroll-target="modelViewer"><i>◇</i><b>3D 预览</b><span>查看模型、骨骼与动画能力</span></button>
  <button class="studio-shortcut" type="button" data-scroll-target="cloudAssetsList"><i>▤</i><b>我的素材</b><span>管理私有云端照片、视频和模型</span></button>
 </div>
-<div class="panel"><h3>内部测试访问</h3><p class="hint">输入管理员配置的测试口令。口令只保存在当前浏览器标签页会话中。</p><div class="access-row"><input id="appTestKey" type="password" autocomplete="off" placeholder="内部测试口令"><button class="secondary" id="saveTestKey" type="button">保存并连接</button></div><div id="apiStatus" class="chat-status">正在检查云端后端…</div></div>
-<div class="panel"><h3>上传照片或视频到云端</h3><p class="hint">支持 JPG、PNG、WEBP、GIF、MP4、MOV、WEBM；单个文件最大 50 MB。</p><div class="upload-zone"><div>选择照片或视频</div><input id="mediaInput" type="file" accept="image/*,video/*"></div><div id="mediaPreview" class="hint" aria-live="polite">选择文件后自动上传到私有云端。</div></div>
+<details class="service-settings"><summary>首次使用：连接服务</summary>
+<div class="panel" id="accessPanel"><h3>内部测试访问</h3><p class="hint">输入管理员配置的测试口令。口令只保存在当前浏览器标签页会话中。</p><div class="access-row"><input id="appTestKey" type="password" autocomplete="off" placeholder="内部测试口令"><button class="secondary" id="saveTestKey" type="button">保存并连接</button></div><div id="apiStatus" class="chat-status">正在检查云端后端…</div></div>
+</details>
+<div class="panel legacy-upload-panel" id="legacyUploadPanel"><h3>上传照片或视频到云端</h3><p class="hint">支持 JPG、PNG、WEBP、GIF、MP4、MOV、WEBM；单个文件最大 50 MB。</p><div class="upload-zone"><div>选择照片或视频</div><input id="mediaInput" type="file" accept="image/*,video/*"></div><div id="mediaPreview" class="hint" aria-live="polite">选择文件后自动上传到私有云端。</div></div>
 <div class="panel" id="avatarGenerationPanel">
-<h3>上传照片 / 视频，自动生成 3D 数字人</h3>
-<p class="hint">客户只需上传本人或已获授权的照片/视频。最多提交 4 张参考画面；第一张请使用正面全身照，其他画面尽量覆盖左右侧面与背面。视频请缓慢环绕人物拍摄，避免快速移动、遮挡和多人同框；关键帧会在手机本机提取，再提交生成基础 3D 人物模型并尝试自动骨骼绑定。系统会在后台调用 3D 服务，客户不需要 GLB 文件。</p>
-<div class="upload-zone"><div>选择照片或视频（可多选，最多 4 个素材）</div><input id="avatarSourceInput" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple></div>
-<label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.7;color:#687565;margin:14px 0"><input id="avatarConsent" type="checkbox" style="margin-top:3px">我确认已取得本人或肖像权利人的明确授权，并知悉提交后素材会发送给第三方 3D 服务商；生成模型与自动骨骼绑定均可能消耗服务商账户额度。</label>
-<button class="primary" id="generateAvatarButton" type="button" style="width:100%">开始生成我的 3D 数字人</button>
-<div id="avatarGenerationStatus" class="status" aria-live="polite">等待选择素材。当前仅在服务端配置生成服务密钥后才能开始。</div>
-<button class="secondary" id="resumeAvatarTaskButton" type="button" hidden style="width:100%;margin-top:10px">继续查询上次生成任务</button>
+<h3>上传素材</h3>
+<p class="hint">支持照片或视频，最多 4 个文件；视频会自动提取关键画面。建议使用同一人物的正面、侧面照片。单个文件不超过 50 MB。</p>
+<div class="upload-zone"><div>选择照片或视频（可多选，最多 4 个素材）</div><input id="avatarSourceInput" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple></div>
+<div id="avatarSelectionSummary" class="hint" aria-live="polite">还没有选择素材。</div>
+<label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.7;color:#687565;margin:14px 0"><input id="avatarConsent" type="checkbox" style="margin-top:3px">我确认已获得本人或肖像权利人的授权，并同意将素材提交给第三方 3D 服务商处理；生成可能消耗服务商额度。</label>
+<button class="primary" id="generateAvatarButton" type="button" disabled style="width:100%">生成 3D 数字人</button>
+<div id="avatarGenerationStatus" class="status" aria-live="polite">选择素材后点击生成。</div>
+<button class="secondary" id="resumeAvatarTaskButton" type="button" hidden style="width:100%;margin-top:10px">继续上次生成</button>
 </div>
-<div class="panel"><h3>导入并保存 3D 模型</h3><p class="hint">支持 50 MB 以内、自带纹理资源的 GLB 2.0。先在本机校验、预览并检测骨骼/形变/动画，通过后再上传到私有云端。</p><div class="viewer-tools"><button id="loadHumanoidDemo" type="button">加载人体骨骼动作示例</button><span class="viewer-note">官方测试模型：Cesium Man（CC BY 4.0），用于验证骨骼蒙皮与行走动画，不代表最终超写实数字人效果。</span></div><input id="modelInput" type="file" accept=".glb,model/gltf-binary,model/gltf+json"><div id="modelStatus" class="status">尚未选择模型</div><div class="viewer" id="modelViewer"><div id="viewerPlaceholder">选择一个 GLB 模型<br>在这里旋转、缩放和查看模型动画</div><canvas id="modelCanvas"></canvas></div><div class="viewer-tools"><button id="animationToggle" type="button" disabled>暂停动画</button><button id="idleMotionToggle" type="button" disabled>待机动作：开</button><button id="lipSyncToggle" type="button" disabled>开启麦克风口型同步</button><button id="resetCamera" type="button" disabled>重置视角</button><select id="animationSelect" aria-label="选择模型动画" disabled><option value="">无内置动画</option></select></div><p class="viewer-note">待机动作在本机运行；口型同步使用麦克风实时音量驱动模型已有的嘴部形变或下颌骨，不录音、不上传声音。需要模型具备相应面部结构。</p><div class="model-inspection" id="modelInspection"><div class="inspection-head"><div><strong>模型能力检测</strong><span id="inspectionSummary">等待模型</span></div><button class="secondary" id="resetExpressions" type="button">重置形变</button></div><div class="inspection-grid"><div class="inspection-stat"><b id="statMeshes">—</b><span>网格</span></div><div class="inspection-stat"><b id="statSkinned">—</b><span>蒙皮网格</span></div><div class="inspection-stat"><b id="statBones">—</b><span>骨骼</span></div><div class="inspection-stat"><b id="statMorphs">—</b><span>形变目标</span></div><div class="inspection-stat"><b id="statAnimations">—</b><span>动画</span></div></div><div class="inspection-block"><div class="inspection-title">表情 / 形变测试</div><p>如果模型带有形变目标，可以拖动滑块查看效果；没有形变目标时不会凭空生成表情。</p><div id="expressionControls" class="expression-controls">尚未检测</div></div><div class="inspection-block"><div class="inspection-title">骨骼节点</div><div id="boneNames" class="bone-names">尚未检测</div></div><div class="inspection-foot" id="inspectionNote">检测只读取模型已有结构，不会自动补骨骼、表情或动作。</div></div><div class="viewer-note">先在本机校验 GLB 结构，再上传到私有云端；模型文件不会公开生成下载链接。</div></div>
+<div class="panel model-panel" id="modelPanel" hidden><h3>3D 预览</h3><p class="hint">支持 50 MB 以内、自带纹理资源的 GLB 2.0。先在本机校验、预览并检测骨骼/形变/动画，通过后再上传到私有云端。</p><div class="viewer-tools advanced-model-tools"><button id="loadHumanoidDemo" type="button">加载人体骨骼动作示例</button><span class="viewer-note">官方测试模型：Cesium Man（CC BY 4.0），用于验证骨骼蒙皮与行走动画，不代表最终超写实数字人效果。</span></div><input id="modelInput" type="file" accept=".glb,model/gltf-binary,model/gltf+json"><div id="modelStatus" class="status">尚未选择模型</div><div class="viewer" id="modelViewer"><div id="viewerPlaceholder">生成完成后会自动显示 3D 数字人<br>可用手指旋转和缩放查看</div><canvas id="modelCanvas"></canvas></div><div class="viewer-tools model-controls"><button id="animationToggle" type="button" disabled>暂停动画</button><button id="idleMotionToggle" type="button" disabled>待机动作：开</button><button id="lipSyncToggle" type="button" disabled>开启麦克风口型同步</button><button id="resetCamera" type="button" disabled>重置视角</button><select id="animationSelect" aria-label="选择模型动画" disabled><option value="">无内置动画</option></select></div><p class="viewer-note">待机动作在本机运行；口型同步使用麦克风实时音量驱动模型已有的嘴部形变或下颌骨，不录音、不上传声音。需要模型具备相应面部结构。</p><div class="model-inspection" id="modelInspection"><div class="inspection-head"><div><strong>模型能力检测</strong><span id="inspectionSummary">等待模型</span></div><button class="secondary" id="resetExpressions" type="button">重置形变</button></div><div class="inspection-grid"><div class="inspection-stat"><b id="statMeshes">—</b><span>网格</span></div><div class="inspection-stat"><b id="statSkinned">—</b><span>蒙皮网格</span></div><div class="inspection-stat"><b id="statBones">—</b><span>骨骼</span></div><div class="inspection-stat"><b id="statMorphs">—</b><span>形变目标</span></div><div class="inspection-stat"><b id="statAnimations">—</b><span>动画</span></div></div><div class="inspection-block"><div class="inspection-title">表情 / 形变测试</div><p>如果模型带有形变目标，可以拖动滑块查看效果；没有形变目标时不会凭空生成表情。</p><div id="expressionControls" class="expression-controls">尚未检测</div></div><div class="inspection-block"><div class="inspection-title">骨骼节点</div><div id="boneNames" class="bone-names">尚未检测</div></div><div class="inspection-foot" id="inspectionNote">检测只读取模型已有结构，不会自动补骨骼、表情或动作。</div></div><div class="viewer-note">先在本机校验 GLB 结构，再上传到私有云端；模型文件不会公开生成下载链接。</div></div>
 <div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0">我的云端素材</h3><button class="secondary" id="refreshAssets" type="button">刷新</button></div><div id="cloudAssetsList" class="hint" style="margin-top:14px">连接云端后显示已上传素材。</div><div id="assetPreview" style="margin-top:14px"></div></div>
 <div class="panel"><h3>鑫灵 AI 对话</h3><p class="hint">DeepSeek API Key 由服务器 Secret 保管，网页不直接接触密钥。</p><div class="chat-log" id="chatLog" aria-live="polite"><div class="chat-bubble assistant">你好，我是鑫灵 AI 助手。完成后端配置后就可以开始对话。</div></div><div class="chat-row"><input id="chatMessage" type="text" maxlength="2000" placeholder="输入你想说的话…" autocomplete="off"><button id="sendChat" type="button">发送</button></div><div class="status" id="chatFeedback">内部测试模式。</div></div>
 <div class="panel"><h3>数字人动作与生成</h3><p class="hint">已接入照片/视频自动生成 3D、骨骼绑定、基础行走动画加载、骨骼待机动作，以及模型具备嘴部形变或下颌骨时的本机麦克风口型驱动。高精度面部表情生成、语音合成与语音驱动口型仍需专用模型服务。</p><span class="status">开发状态：基础动作已接入，面部细节持续开发</span></div></section>
@@ -409,6 +460,7 @@ function showPage(name){
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-open-studio]').forEach(b=>b.addEventListener('click',()=>showPage('studio')));
 document.querySelectorAll('a[href="#start"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage('studio')}));
+showPage('studio');
 let currentPreviewUrl=null;
 function storageApiError(data,fallback,status){
  const parts=[data?.error||fallback];
@@ -478,6 +530,12 @@ const avatarButton=document.getElementById('generateAvatarButton');
 const avatarStatus=document.getElementById('avatarGenerationStatus');
 const resumeAvatarButton=document.getElementById('resumeAvatarTaskButton');
 const AVATAR_TASK_STORAGE_KEY='xinling_avatar_task';
+const avatarSelectionSummary=document.getElementById('avatarSelectionSummary');
+avatarInput.addEventListener('change',()=>{
+ const files=Array.from(avatarInput.files||[]);
+ if(files.length>4){avatarInput.value='';avatarSelectionSummary.textContent='最多选择 4 个文件，请重新选择。';return;}
+ avatarSelectionSummary.textContent=files.length?files.map(file=>file.name).join(' · ')+'（'+files.length+' 个素材）':'还没有选择素材。';
+});
 function readSavedAvatarTask(){
  try{
   const task=JSON.parse(sessionStorage.getItem(AVATAR_TASK_STORAGE_KEY)||'null');
@@ -542,17 +600,22 @@ async function videoFramesToDataUris(file){
   return frames;
  }finally{video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(url);}
 }
+function isAvatarImage(file){return file.type.startsWith('image/')||/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name);}
+function isAvatarVideo(file){return file.type.startsWith('video/')||/\.(mp4|mov|webm)$/i.test(file.name);}
 async function prepareAvatarImages(files){
  const images=[];
- for(const file of files){
-  if(file.type.startsWith('image/')) images.push(await imageToDataUri(file));
-  else if(file.type.startsWith('video/')) images.push(...await videoFramesToDataUris(file));
-  else throw new Error('仅支持 JPG、PNG、WEBP、MP4、MOV、WEBM。');
+ const ordered=[...files.filter(isAvatarImage),...files.filter(isAvatarVideo)];
+ if(ordered.length!==files.length)throw new Error('仅支持照片和 MP4、MOV、WEBM 视频。');
+ for(const file of ordered){
+  if(isAvatarImage(file)) images.push(await imageToDataUri(file));
+  else if(isAvatarVideo(file)) images.push(...(await videoFramesToDataUris(file)).slice(0,4-images.length));
   if(images.length>=4)break;
  }
  return images.slice(0,4);
 }
 async function loadAvatarModel(endpoint,taskId,name){
+ const modelPanel=document.getElementById('modelPanel');
+ if(modelPanel?.hidden){modelPanel.hidden=false;await new Promise(resolve=>requestAnimationFrame(resolve));}
  const response=await fetch('./api/avatar/'+endpoint+'/'+encodeURIComponent(taskId),{headers:{'x-app-access-key':window.xinlingGetTestKey()},cache:'no-store'});
  if(!response.ok){const err=await response.json().catch(()=>({}));throw new Error(err.error||'模型下载失败。');}
  const blob=await response.blob(),file=new File([blob],name,{type:'model/gltf-binary'});
@@ -624,6 +687,7 @@ avatarButton.addEventListener('click',async()=>{
  if(!key){avatarStatus.textContent='请先填写并保存内部测试口令。';return;}
  if(!avatarConsent.checked){avatarStatus.textContent='请先确认肖像授权和第三方处理说明。';return;}
  if(!files.length){avatarStatus.textContent='请先选择照片或视频。';return;}
+ if(files.length>4){avatarStatus.textContent='最多选择 4 个文件。';return;}
  if(files.some(file=>file.size>50*1024*1024)){avatarStatus.textContent='单个文件不能超过 50 MB。';return;}
  avatarButton.disabled=true;
  try{
@@ -677,6 +741,7 @@ let chatHistory = [];
 testKeyInput.value = sessionStorage.getItem('xinling_test_key') || '';
 saveTestKey.addEventListener('click', () => {
   sessionStorage.setItem('xinling_test_key', testKeyInput.value.trim());
+  apiStatus.textContent = '测试口令已保存，正在连接…';
   chatFeedback.textContent = '测试口令已保存在当前标签页会话中。';
   checkApiHealth();
   refreshCloudAssets();
@@ -702,10 +767,18 @@ async function checkApiHealth() {
     ];
     apiStatus.textContent = (data.ok ? '云端后端在线 · ' : '后端状态异常 · ') + states.join(' · ');
     const generationStatus = document.getElementById('avatarGenerationStatus');
-    if (generationStatus && !data.meshyConfigured) generationStatus.textContent = '3D 生成服务尚未配置 MESHY_API_KEY；不会创建任务或产生生成费用。';
+    const hasTestKey=Boolean(window.xinlingGetTestKey());
+    avatarButton.disabled=!(data.meshyConfigured&&data.accessGateConfigured&&hasTestKey);
+    if (generationStatus && !data.meshyConfigured) generationStatus.textContent = '3D 生成服务尚未配置，暂时不能生成；不会创建任务或产生费用。';
+    else if (generationStatus && !data.accessGateConfigured) generationStatus.textContent = '后台访问验证尚未配置，暂时不能生成。';
+    else if (generationStatus && !hasTestKey) generationStatus.textContent = '首次使用请展开「连接服务」，输入管理员测试口令。';
+    else if (generationStatus) generationStatus.textContent = '服务已连接。选择素材后点击生成。暂不需要上传 GLB。';
     if (data.cloudStorageConfigured && data.accessGateConfigured) refreshCloudAssets();
   } catch (error) {
-    apiStatus.textContent = '当前网址还没有运行 Cloudflare 后端。需先完成 Cloudflare Pages 与私有 R2 绑定，GitHub Pages 不运行这些 API。';
+    avatarButton.disabled=true;
+    apiStatus.textContent = '当前网址尚未连接数字人后端，暂时不能生成。';
+    const generationStatus=document.getElementById('avatarGenerationStatus');
+    if(generationStatus)generationStatus.textContent='后端连接失败，请先检查线上部署。没有提交生成任务。';
   }
 }
 sendChat.addEventListener('click', async () => {
