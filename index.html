@@ -567,7 +567,7 @@ async function imageToDataUri(file){
    source=await new Promise((resolve,reject)=>{
     const image=new Image();
     image.onload=()=>resolve(image);
-    image.onerror=()=>reject(new Error('照片无法解码，请换用 JPG、PNG 或 WEBP。'));
+    image.onerror=()=>reject(new Error('照片无法解码；iPhone HEIC 若读取失败，请先转成 JPG。'));
     image.src=objectUrl;
    });
   }
